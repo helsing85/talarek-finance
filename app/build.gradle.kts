@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -5,6 +7,11 @@ plugins {
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
 }
+
+// The release key stays outside the repository: keystore.properties (gitignored) names its file, alias and passwords.
+// Without it, a release build stops instead of making an APK signed with some other key.
+val releaseKeyFile = rootProject.file("keystore.properties")
+val releaseKey = Properties().apply { if (releaseKeyFile.isFile) releaseKeyFile.inputStream().use(::load) }
 
 android {
     namespace = "app.helsing85.finance"
@@ -24,7 +31,24 @@ android {
         localeFilters += listOf("en", "pl")
     }
 
+    signingConfigs {
+        if (releaseKeyFile.isFile) {
+            create("release") {
+                storeFile = file(releaseKey.getProperty("storeFile"))
+                storePassword = releaseKey.getProperty("storePassword")
+                keyAlias = releaseKey.getProperty("keyAlias")
+                keyPassword = releaseKey.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            signingConfig = signingConfigs.findByName("release")
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
         debug {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
@@ -35,11 +59,8 @@ android {
             initWith(getByName("release"))
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-optimized"
-            isMinifyEnabled = true
-            isShrinkResources = true
             signingConfig = signingConfigs.getByName("debug")
             matchingFallbacks += "release"
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
 
@@ -48,6 +69,16 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 }
+
+val checkReleaseKey by tasks.registering {
+    inputs.property("hasReleaseKey", releaseKeyFile.isFile)
+    doLast {
+        check(inputs.properties["hasReleaseKey"] == true) {
+            "A release build needs keystore.properties with storeFile, storePassword, keyAlias and keyPassword."
+        }
+    }
+}
+tasks.matching { it.name == "preReleaseBuild" }.configureEach { dependsOn(checkReleaseKey) }
 
 dependencies {
     implementation(project(":core:designsystem"))

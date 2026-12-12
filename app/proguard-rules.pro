@@ -1,4 +1,4 @@
-# Rules for R8 when it shrinks and optimizes the app (the optimized build type).
+# Rules for R8 when it shrinks and optimizes the app (the release and optimized build types).
 
 # JSch (SFTP) finds its ciphers, key exchanges and signatures by class name at run time, so keep all of it.
 -keep class com.jcraft.jsch.** { *; }

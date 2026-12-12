@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Builds the release APK, signed with the key keystore.properties names, checks its signature, and copies it to
+# build/release/ as Talarek-<version>.apk with its SHA-256 beside it, ready to attach to a GitHub release.
+# Prints the version, the signing certificate's SHA-256 (what developer verification asks for) and the APK's SHA-256;
+# never the passwords.
+#
+#   scripts/release
+set -euo pipefail
+
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$root"
+
+sdk="${ANDROID_HOME:-$(sed -n 's/^sdk\.dir=//p' local.properties 2>/dev/null)}"
+build_tools="$(ls -d "${sdk:?Set ANDROID_HOME or sdk.dir in local.properties}"/build-tools/* | sort -V | tail -1)"
+[ -f keystore.properties ] || { echo "keystore.properties is missing: it names the release key." >&2; exit 1; }
+
+./gradlew -q --console=plain :app:assembleRelease
+
+apk="app/build/outputs/apk/release/app-release.apk"
+[ -f "$apk" ] || { echo "No signed APK at $apk." >&2; exit 1; }
+
+certs="$("$build_tools/apksigner" verify --print-certs "$apk" 2>/dev/null)"
+cert="$(printf '%s\n' "$certs" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')"
+[ -n "$cert" ] || { echo "The APK's signature did not verify." >&2; exit 1; }
+
+badging="$("$build_tools/aapt2" dump badging "$apk" | sed -n 1p)"
+package="$(printf '%s\n' "$badging" | sed -n "s/^package: name='\([^']*\)'.*/\1/p")"
+version="$(printf '%s\n' "$badging" | sed -n "s/.* versionName='\([^']*\)'.*/\1/p")"
+code="$(printf '%s\n' "$badging" | sed -n "s/.* versionCode='\([^']*\)'.*/\1/p")"
+[ "$package" = "app.helsing85.finance" ] || { echo "Unexpected package $package." >&2; exit 1; }
+
+out="build/release"
+mkdir -p "$out"
+name="Talarek-$version.apk"
+cp "$apk" "$out/$name"
+(cd "$out" && sha256sum "$name" > "$name.sha256")
+
+echo "Version:              $version (code $code)"
+echo "Certificate SHA-256:  $cert"
+echo "APK:                  $out/$name"
+echo "APK SHA-256:          $(cut -d' ' -f1 "$out/$name.sha256")"
