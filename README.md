@@ -22,6 +22,10 @@ Talarek is a new app written to replace **Cash Droid Pro**, an Android finance a
 
 The app is in English and Polish, and needs Android 8.0 or newer.
 
+## Help
+
+How to use the app, screen by screen, with pictures of made-up data: [Help](help/README.md), in English and Polish (po polsku).
+
 ## Moving from Cash Droid
 
 Talarek works with the latest official version of Cash Droid Pro, **1.4.3.4** from Google Play, and its backups:

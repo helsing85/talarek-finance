@@ -21,6 +21,7 @@ dependencies {
     api(project(":core:rates"))
     api(libs.coroutines.core)
 
+    testImplementation(project(":core:backup"))
     testImplementation(project(":core:importer"))
     testImplementation(libs.junit)
     testImplementation(libs.truth)
