@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_balance_label">Salda</string>
+    <string name="widget_balance_description">Salda wybranych kont</string>
+    <string name="widget_quick_add_label">Nowa transakcja</string>
+    <string name="widget_quick_add_description">Zaczyna nową transakcję na jednym koncie</string>
+    <string name="widget_new_transaction">Nowa transakcja</string>
+    <string name="widget_new_transaction_in">Nowa transakcja na koncie %1$s</string>
+    <string name="widget_account_missing">Konto usunięte. Otwiera listę kont</string>
+    <string name="widget_choose_accounts">Nie wybrano kont. Dotknij, aby wybrać</string>
+    <string name="widget_balance_title">Widżet sald</string>
+    <string name="widget_balance_choose">Konta do pokazania</string>
+    <string name="widget_quick_add_title">Widżet nowej transakcji</string>
+    <string name="widget_color">Kolor</string>
+    <string name="widget_show_name">Pokaż nazwę konta</string>
+    <string name="widget_account">Konto</string>
+    <string name="widget_add">Dodaj widżet</string>
+    <string name="widget_save">Zapisz</string>
+    <string name="widget_cancel">Anuluj</string>
+    <string name="widget_unlock">Odblokuj</string>
+    <string name="widget_unlock_prompt">Odblokuj aplikację</string>
+    <string name="widget_preview_account_1">Konto bieżące</string>
+    <string name="widget_preview_amount_1">1 234,50 zł</string>
+    <string name="widget_preview_account_2">Karta kredytowa</string>
+    <string name="widget_preview_amount_2">-320,00 zł</string>
+    <string name="widget_preview_account_3">Oszczędności</string>
+    <string name="widget_preview_amount_3">5 000,00 zł</string>
+</resources>

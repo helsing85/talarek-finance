@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reminders_channel">Przypomnienia o zaplanowanych</string>
+    <string name="reminders_channel_description">Codzienne przypomnienie o zaplanowanych transakcjach, których termin minął</string>
+    <plurals name="reminders_title">
+        <item quantity="one">%d zaplanowana transakcja czeka na wprowadzenie</item>
+        <item quantity="few">%d zaplanowane transakcje czekają na wprowadzenie</item>
+        <item quantity="many">%d zaplanowanych transakcji czeka na wprowadzenie</item>
+        <item quantity="other">%d zaplanowanej transakcji czeka na wprowadzenie</item>
+    </plurals>
+    <string name="reminders_no_payee">Bez kontrahenta</string>
+    <string name="sftp_channel_done">Wysyłanie zakończone</string>
+    <string name="sftp_channel_failed">Wysyłanie nieudane</string>
+    <string name="sftp_sent">Wysłano na serwer SFTP</string>
+    <string name="sftp_not_sent">Nie wysłano: %1$s</string>
+    <string name="sftp_problem_setup">Serwer SFTP nie jest w pełni ustawiony albo trzeba ponownie podać hasło lub klucz. Dotknij, aby otworzyć jego ustawienia.</string>
+    <string name="sftp_problem_server_key">Klucz serwera nie jest tym zaufanym. Sprawdź połączenie w ustawieniach SFTP i porównaj klucz, zanim go zaakceptujesz.</string>
+    <string name="sftp_problem_connect">Nie udało się połączyć z serwerem. Dotknij, aby otworzyć ustawienia SFTP.</string>
+    <string name="sftp_problem_login">Serwer odrzucił logowanie. Dotknij, aby sprawdzić nazwę użytkownika, hasło lub klucz.</string>
+    <string name="sftp_problem_folder">Nie udało się otworzyć ani utworzyć folderu na serwerze.</string>
+    <string name="sftp_problem_write">Nie udało się zapisać pliku na serwerze.</string>
+    <string name="auto_backup_channel">Problemy z automatyczną kopią</string>
+    <string name="auto_backup_problem_title">Automatyczna kopia nieudana</string>
+    <string name="auto_backup_failed">Nie udało się utworzyć kopii. Sprawdź wolne miejsce, a potem utwórz kopię w Kopiach zapasowych.</string>
+    <string name="auto_backup_copy_failed">Kopia powstała, ale nie udało się jej skopiować do Twojego folderu kopii. Sprawdź, czy folder nadal istnieje.</string>
+</resources>

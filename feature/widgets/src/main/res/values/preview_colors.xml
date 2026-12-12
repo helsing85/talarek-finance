@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The picker's preview of the balance widget, close to the widget's own look in each theme. -->
+<resources>
+    <color name="widget_preview_surface">#F3EDF7</color>
+    <color name="widget_preview_text">#1D1B20</color>
+    <color name="widget_preview_accent">#65558F</color>
+    <color name="widget_preview_income">#1B6E3C</color>
+    <color name="widget_preview_expense">#B3261E</color>
+</resources>

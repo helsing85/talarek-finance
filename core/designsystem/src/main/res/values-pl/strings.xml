@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="choice_filter">Filtr</string>
+    <string name="status_cleared">Rozliczona</string>
+    <string name="status_reconciled">Uzgodniona</string>
+    <string name="choice_nothing_found">Nic nie znaleziono</string>
+    <string name="choice_ok">OK</string>
+    <string name="choice_cancel">Anuluj</string>
+    <string name="choice_show_children">Pokaż, co jest w %1$s</string>
+    <string name="choice_hide_children">Ukryj, co jest w %1$s</string>
+    <string name="choice_add">Dodaj „%1$s”</string>
+    <string name="color_number">Kolor %1$d</string>
+    <string name="calculator">Kalkulator</string>
+    <string name="calculator_delete">Usuń ostatni znak</string>
+    <string name="calculator_negative">Poniżej zera: kwota nie ma znaku; wybierz wydatek lub przychód</string>
+    <string name="row_project">Projekt</string>
+    <string name="row_dated_ahead">Z datą w przyszłości</string>
+    <string name="status_unreconciled">Nieuzgodniona</string>
+    <string name="status_void">Anulowana</string>
+    <string name="row_no_category">Bez kategorii</string>
+    <string name="row_transfer_to">Przelew na %1$s</string>
+    <string name="row_transfer_from">Przelew z %1$s</string>
+    <string name="row_split_into">Podział na %1$d</string>
+    <string name="stepper_less">Mniej</string>
+    <string name="stepper_more">Więcej</string>
+    <string name="reminder_due">Przypomnienie</string>
+    <string name="choice_other_accounts">Pozostałe konta</string>
+    <string name="choice_account_closed">Zamknięte</string>
+    <string name="choice_done">Gotowe</string>
+    <string name="choice_currencies_in_use">W użyciu</string>
+    <string name="choice_currencies_other">Pozostałe waluty</string>
+    <string name="choice_today">Dzisiaj</string>
+    <string name="color_own">Zaimportowany kolor</string>
+</resources>

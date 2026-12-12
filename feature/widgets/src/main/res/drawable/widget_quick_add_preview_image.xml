@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The 1x1 widget's picture in pickers that show images: the coins on a coloured tile with the green + badge. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:width="88dp" android:height="88dp" android:right="8dp" android:bottom="8dp">
+        <shape><solid android:color="#1E88E5" /><corners android:radius="22dp" /></shape>
+    </item>
+    <item android:drawable="@drawable/talarek_coins" android:width="88dp" android:height="88dp" android:right="8dp" android:bottom="8dp" />
+    <item android:left="56dp" android:top="56dp" android:width="40dp" android:height="40dp">
+        <shape android:shape="oval"><solid android:color="#1F5C4D" /></shape>
+    </item>
+    <item android:left="62dp" android:top="62dp" android:width="28dp" android:height="28dp" android:drawable="@drawable/widget_add" />
+</layer-list>

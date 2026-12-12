@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The balance widget's picture in pickers that show images: the icon over three balances, in the widget's 3:2 shape, small enough for the picker's frame. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/widget_preview_background" android:width="126dp" android:height="84dp" />
+    <item android:drawable="@drawable/talarek_coins" android:width="21dp" android:height="21dp" android:left="8.4dp" android:top="7dp" />
+    <item android:left="35dp" android:top="14dp" android:width="37.8dp" android:height="7dp">
+        <shape><solid android:color="@color/widget_preview_text" /><corners android:radius="3.5dp" /></shape>
+    </item>
+    <item android:left="105dp" android:top="9.8dp" android:width="12.6dp" android:height="12.6dp" android:drawable="@drawable/widget_preview_add" />
+    <item android:left="8.4dp" android:top="37.8dp" android:width="58.8dp" android:height="6.3dp">
+        <shape><solid android:color="@color/widget_preview_text" /><corners android:radius="3.1dp" /></shape>
+    </item>
+    <item android:left="84dp" android:top="37.8dp" android:width="33.6dp" android:height="6.3dp">
+        <shape><solid android:color="@color/widget_preview_income" /><corners android:radius="3.1dp" /></shape>
+    </item>
+    <item android:left="8.4dp" android:top="53.2dp" android:width="46.2dp" android:height="6.3dp">
+        <shape><solid android:color="@color/widget_preview_text" /><corners android:radius="3.1dp" /></shape>
+    </item>
+    <item android:left="84dp" android:top="53.2dp" android:width="33.6dp" android:height="6.3dp">
+        <shape><solid android:color="@color/widget_preview_income" /><corners android:radius="3.1dp" /></shape>
+    </item>
+    <item android:left="8.4dp" android:top="68.6dp" android:width="51.8dp" android:height="6.3dp">
+        <shape><solid android:color="@color/widget_preview_text" /><corners android:radius="3.1dp" /></shape>
+    </item>
+    <item android:left="89.6dp" android:top="68.6dp" android:width="28dp" android:height="6.3dp">
+        <shape><solid android:color="@color/widget_preview_expense" /><corners android:radius="3.1dp" /></shape>
+    </item>
+</layer-list>

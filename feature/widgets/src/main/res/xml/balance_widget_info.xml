@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Balances are as of today, so the widget is also redrawn every few hours to catch the date changing.
+     110dp makes two rows on launchers that size by the minimum, as the LG does. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:configure="app.helsing85.finance.feature.widgets.BalanceWidgetSetupActivity"
+    android:description="@string/widget_balance_description"
+    android:initialLayout="@layout/glance_default_loading_layout"
+    android:previewLayout="@layout/widget_balance_preview"
+    android:previewImage="@drawable/widget_balance_preview_image"
+    android:minWidth="180dp"
+    android:minHeight="110dp"
+    android:minResizeWidth="110dp"
+    android:minResizeHeight="40dp"
+    android:targetCellWidth="3"
+    android:targetCellHeight="2"
+    android:resizeMode="horizontal|vertical"
+    android:updatePeriodMillis="10800000"
+    android:widgetCategory="home_screen"
+    android:widgetFeatures="reconfigurable" />

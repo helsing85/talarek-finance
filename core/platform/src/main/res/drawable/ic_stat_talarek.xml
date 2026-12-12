@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Talarek's notification icon: a coin with a T. Written by scripts/draw_icon.py; change it there. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path android:fillColor="#FFFFFF" android:fillType="evenOdd" android:pathData="M2,12a10,10 0 1,0 20,0a10,10 0 1,0 -20,0ZM3.6,12a8.4,8.4 0 1,0 16.8,0a8.4,8.4 0 1,0 -16.8,0ZM6.42,6H17.58V9.47L16.71,8.42Q15.84,7.86 14.23,7.86H13.24V16.48Q13.24,17.41 15.04,17.53V18.4H8.96V17.53Q10.76,17.41 10.76,16.48V7.86H9.77Q8.16,7.86 7.29,8.42L6.42,9.47Z" />
+</vector>

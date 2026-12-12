@@ -1,0 +1,31 @@
+# Android and Gradle
+.gradle/
+build/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+*.iml
+.idea/
+.kotlin/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Signing keys
+*.jks
+*.keystore
+keystore.properties
+
+# Real financial data must never be committed
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.cdb
+*.cdbz
+fixtures/private/
+
+# Claude Code personal settings
+.claude/settings.local.json

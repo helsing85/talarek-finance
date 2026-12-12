@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The themed launcher icon in one color: stack outlines, the coin with its T cut out, the Android head. Written by scripts/draw_icon.py; change it there. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="2.2" android:strokeLineJoin="round" android:pathData="M25.5,42A12.5,4.0 0 1,0 50.5,42A12.5,4.0 0 1,0 25.5,42ZM25.5,42L25.5,70.6A12.5,4.0 0 0,0 50.5,70.6L50.5,42" />
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="2.2" android:strokeLineJoin="round" android:pathData="M57.5,54.6A12.5,4.0 0 1,0 82.5,54.6A12.5,4.0 0 1,0 57.5,54.6ZM57.5,54.6L57.5,73.6A12.5,4.0 0 0,0 82.5,73.6L82.5,54.6" />
+    <path android:fillColor="#FFFFFF" android:fillType="evenOdd" android:pathData="M37.5,66a16.5,16.5 0 1,0 33,0a16.5,16.5 0 1,0 -33,0ZM45.45,56.9H62.55V62.22L61.22,60.61Q59.89,59.75 57.42,59.75H55.9V72.96Q55.9,74.38 58.66,74.57V75.9H49.34V74.57Q52.1,74.38 52.1,72.96V59.75H50.58Q48.11,59.75 46.78,60.61L45.45,62.22Z" />
+    <path android:fillColor="#FFFFFF" android:fillType="evenOdd" android:pathData="M57.5,54.8a12.5,12.5 0 0,1 25,0ZM65.46,44.05l-2.75,-4.88a0.88,0.88 0 0,1 1.5,-0.88l2.75,4.88ZM74.54,44.05l2.75,-4.88a0.88,0.88 0 0,0 -1.5,-0.88l-2.75,4.88ZM62.88,49.17a1.5,1.5 0 1,0 3,0a1.5,1.5 0 1,0 -3,0ZM74.12,49.17a1.5,1.5 0 1,0 3,0a1.5,1.5 0 1,0 -3,0Z" />
+</vector>

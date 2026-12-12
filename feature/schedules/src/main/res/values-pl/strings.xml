@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="schedules_title">Zaplanowane</string>
+    <string name="schedules_back">Wstecz</string>
+    <string name="schedules_add">Nowa zaplanowana</string>
+    <string name="schedules_empty">Nie ma jeszcze zaplanowanych transakcji.</string>
+    <string name="schedules_overdue">Zaległe</string>
+    <string name="schedules_today">Dzisiaj</string>
+    <string name="schedules_this_month">W tym miesiącu</string>
+    <string name="schedules_next_month">W przyszłym miesiącu</string>
+    <plurals name="schedules_in_months">
+        <item quantity="one">Za %d miesiąc</item>
+        <item quantity="few">Za %d miesiące</item>
+        <item quantity="many">Za %d miesięcy</item>
+        <item quantity="other">Za %d miesiąca</item>
+    </plurals>
+    <string name="schedules_next_year">W przyszłym roku</string>
+    <plurals name="schedules_in_years">
+        <item quantity="one">Za %d rok</item>
+        <item quantity="few">Za %d lata</item>
+        <item quantity="many">Za %d lat</item>
+        <item quantity="other">Za %d roku</item>
+    </plurals>
+    <string name="schedules_nothing_left">Nie zostało nic do powtórzenia</string>
+    <string name="schedules_enter">Wprowadź teraz</string>
+    <string name="schedules_skip">Pomiń</string>
+    <string name="schedules_skip_hint">Przejdź do następnego terminu bez transakcji</string>
+    <string name="schedules_next_on">Następna: %1$s</string>
+    <string name="schedules_edit">Edytuj</string>
+    <string name="schedules_copy">Kopiuj</string>
+    <string name="schedules_delete">Usuń</string>
+    <string name="schedules_cancel">Anuluj</string>
+    <string name="schedules_ok">OK</string>
+    <string name="schedules_skip_question">Pominąć transakcję z terminem %1$s? Plan przejdzie do następnego terminu.</string>
+    <string name="schedules_skip_stale">Nie pominięto: to powtórzenie zostało już wprowadzone lub pominięte.</string>
+    <string name="schedules_delete_question">Usunąć tę zaplanowaną transakcję? Transakcje już z niej wprowadzone zostaną.</string>
+    <string name="schedules_reminder_due">Przypomnienie</string>
+    <string name="schedules_once">Jednorazowo</string>
+    <plurals name="schedules_every_days">
+        <item quantity="one">Codziennie</item>
+        <item quantity="few">Co %d dni</item>
+        <item quantity="many">Co %d dni</item>
+        <item quantity="other">Co %d dnia</item>
+    </plurals>
+    <plurals name="schedules_every_weeks">
+        <item quantity="one">Co tydzień</item>
+        <item quantity="few">Co %d tygodnie</item>
+        <item quantity="many">Co %d tygodni</item>
+        <item quantity="other">Co %d tygodnia</item>
+    </plurals>
+    <plurals name="schedules_every_months">
+        <item quantity="one">Co miesiąc</item>
+        <item quantity="few">Co %d miesiące</item>
+        <item quantity="many">Co %d miesięcy</item>
+        <item quantity="other">Co %d miesiąca</item>
+    </plurals>
+    <string name="schedules_on_days">%1$s: %2$s</string>
+    <plurals name="schedules_times_left">
+        <item quantity="one">Został %d raz</item>
+        <item quantity="few">Zostały %d razy</item>
+        <item quantity="many">Zostało %d razy</item>
+        <item quantity="other">Zostało %d raza</item>
+    </plurals>
+    <string name="schedules_until">do %1$s</string>
+</resources>

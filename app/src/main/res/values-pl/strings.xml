@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lock_title">Aplikacja jest zablokowana</string>
+    <string name="lock_unlock">Odblokuj</string>
+    <string name="lock_prompt">Odblokuj aplikację</string>
+</resources>

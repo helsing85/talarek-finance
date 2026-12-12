@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_title">O aplikacji</string>
+    <string name="about_back">Wstecz</string>
+    <string name="about_version">Wersja %1$s</string>
+    <string name="about_summary">Aplikacja do finansów osobistych. Twoje dane zostają na tym telefonie, poza kopiami i eksportami, które sam gdzieś umieścisz.</string>
+    <string name="about_libraries">Biblioteki open source</string>
+    <string name="about_libraries_intro">Aplikacja korzysta z tych bibliotek. Dotknij licencji, aby ją przeczytać.</string>
+    <string name="about_license_title">Apache License 2.0</string>
+    <string name="about_license_bsd">Licencje typu BSD</string>
+    <string name="about_license_cc_by">Creative Commons Uznanie autorstwa 3.0</string>
+    <string name="about_public_domain">Domena publiczna</string>
+</resources>

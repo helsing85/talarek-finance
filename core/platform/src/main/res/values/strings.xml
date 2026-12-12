@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reminders_channel">Schedule reminders</string>
+    <string name="reminders_channel_description">A daily reminder of scheduled transactions that are due</string>
+    <plurals name="reminders_title">
+        <item quantity="one">%d scheduled transaction is due</item>
+        <item quantity="other">%d scheduled transactions are due</item>
+    </plurals>
+    <string name="reminders_no_payee">No payee</string>
+    <string name="sftp_channel_done">Upload finished</string>
+    <string name="sftp_channel_failed">Upload failed</string>
+    <string name="sftp_sent">Sent to SFTP server</string>
+    <string name="sftp_not_sent">Not sent: %1$s</string>
+    <string name="sftp_problem_setup">The SFTP server is not fully set up, or its password or key must be entered again. Tap to open its settings.</string>
+    <string name="sftp_problem_server_key">The server\'s key is not the trusted one. Test the connection in the SFTP settings and check the key before trusting it.</string>
+    <string name="sftp_problem_connect">The server could not be reached. Tap to open the SFTP settings.</string>
+    <string name="sftp_problem_login">The server refused the login. Tap to check the user name, password or key.</string>
+    <string name="sftp_problem_folder">The server folder could not be opened or created.</string>
+    <string name="sftp_problem_write">The file could not be written on the server.</string>
+    <string name="auto_backup_channel">Automatic backup problems</string>
+    <string name="auto_backup_problem_title">Automatic backup failed</string>
+    <string name="auto_backup_failed">The backup could not be made. Check the free space, then make one in Backups.</string>
+    <string name="auto_backup_copy_failed">The backup was made but could not be copied to your backup folder. Check that the folder still exists.</string>
+</resources>

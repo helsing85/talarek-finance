@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="schedules_title">Schedules</string>
+    <string name="schedules_back">Back</string>
+    <string name="schedules_add">New schedule</string>
+    <string name="schedules_empty">No scheduled transactions yet.</string>
+    <string name="schedules_overdue">Overdue</string>
+    <string name="schedules_today">Today</string>
+    <string name="schedules_this_month">This month</string>
+    <string name="schedules_next_month">Next month</string>
+    <plurals name="schedules_in_months">
+        <item quantity="one">In %d month</item>
+        <item quantity="other">In %d months</item>
+    </plurals>
+    <string name="schedules_next_year">Next year</string>
+    <plurals name="schedules_in_years">
+        <item quantity="one">In %d year</item>
+        <item quantity="other">In %d years</item>
+    </plurals>
+    <string name="schedules_nothing_left">Nothing left to repeat</string>
+    <string name="schedules_enter">Enter now</string>
+    <string name="schedules_skip">Skip</string>
+    <string name="schedules_skip_hint">Move on to the next date without a transaction</string>
+    <string name="schedules_next_on">Next on %1$s</string>
+    <string name="schedules_edit">Edit</string>
+    <string name="schedules_copy">Copy</string>
+    <string name="schedules_delete">Delete</string>
+    <string name="schedules_cancel">Cancel</string>
+    <string name="schedules_ok">OK</string>
+    <string name="schedules_skip_question">Skip the transaction due on %1$s? The schedule moves on to its next date.</string>
+    <string name="schedules_skip_stale">Not skipped: that repetition has already been entered or skipped.</string>
+    <string name="schedules_delete_question">Delete this schedule? Transactions already entered from it stay.</string>
+    <string name="schedules_reminder_due">Reminder due</string>
+    <string name="schedules_once">Once</string>
+    <plurals name="schedules_every_days">
+        <item quantity="one">Every day</item>
+        <item quantity="other">Every %d days</item>
+    </plurals>
+    <plurals name="schedules_every_weeks">
+        <item quantity="one">Every week</item>
+        <item quantity="other">Every %d weeks</item>
+    </plurals>
+    <plurals name="schedules_every_months">
+        <item quantity="one">Every month</item>
+        <item quantity="other">Every %d months</item>
+    </plurals>
+    <string name="schedules_on_days">%1$s on %2$s</string>
+    <plurals name="schedules_times_left">
+        <item quantity="one">%d time left</item>
+        <item quantity="other">%d times left</item>
+    </plurals>
+    <string name="schedules_until">until %1$s</string>
+</resources>

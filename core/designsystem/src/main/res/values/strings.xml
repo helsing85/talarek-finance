@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The app's name, only here: texts say "the app" ("aplikacja"), so that a new name changes one line. -->
+    <string name="app_name" translatable="false">Talarek</string>
+    <string name="choice_filter">Filter</string>
+    <string name="status_cleared">Cleared</string>
+    <string name="status_reconciled">Reconciled</string>
+    <string name="choice_nothing_found">Nothing found</string>
+    <string name="choice_ok">OK</string>
+    <string name="choice_cancel">Cancel</string>
+    <string name="choice_show_children">Show what is under %1$s</string>
+    <string name="choice_hide_children">Hide what is under %1$s</string>
+    <string name="choice_add">Add \"%1$s\"</string>
+    <string name="color_number">Color %1$d</string>
+    <string name="calculator">Calculator</string>
+    <string name="calculator_delete">Delete the last character</string>
+    <string name="calculator_negative">Below zero: an amount has no sign; choose expense or income instead</string>
+    <string name="row_project">Project</string>
+    <string name="row_dated_ahead">Dated ahead</string>
+    <string name="status_unreconciled">Unreconciled</string>
+    <string name="status_void">Void</string>
+    <string name="row_no_category">No category</string>
+    <string name="row_transfer_to">Transfer to %1$s</string>
+    <string name="row_transfer_from">Transfer from %1$s</string>
+    <string name="row_split_into">Split into %1$d</string>
+    <string name="stepper_less">Less</string>
+    <string name="stepper_more">More</string>
+    <string name="reminder_due">Reminder due</string>
+    <string name="choice_other_accounts">Other accounts</string>
+    <string name="choice_account_closed">Closed</string>
+    <string name="choice_done">Done</string>
+    <string name="choice_currencies_in_use">In use</string>
+    <string name="choice_currencies_other">Other currencies</string>
+    <string name="choice_today">Today</string>
+    <string name="color_own">Imported color</string>
+</resources>
