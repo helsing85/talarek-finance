@@ -46,4 +46,4 @@ Zob. [Zaplanowane](schedules.md).
 
 ## O aplikacji
 
-Wersja aplikacji, jej licencja (GPL-3.0) i używane biblioteki, każda ze swoją licencją.
+Wersja aplikacji, **Pomoc**, która otwiera te strony w przeglądarce, w języku aplikacji, oraz biblioteki, z których korzysta aplikacja, każda ze swoją licencją.

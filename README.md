@@ -4,6 +4,16 @@ A personal finance app for Android. It keeps your accounts, transactions, budget
 
 Talarek is a new app written to replace **Cash Droid Pro**, an Android finance app that is no longer developed, and it takes your data from it.
 
+<p>
+  <img src="help/images/en/start-1-accounts.png" width="160" alt="The accounts list">
+  <img src="help/images/en/transactions-1-list.png" width="160" alt="An account's transactions">
+  <img src="help/images/en/reports-2-by-category.png" width="160" alt="Expenses by category">
+  <img src="help/images/en/budgets-1-list.png" width="160" alt="Budgets">
+  <img src="help/images/en/settings-4-dark-accounts.png" width="160" alt="The accounts list in the dark theme">
+</p>
+
+*Pictures of made-up data. More, screen by screen, in the [Help](help/README.md).*
+
 ## What it does
 
 - **Accounts:** in any currency, in groups and tabs, with each group's total.

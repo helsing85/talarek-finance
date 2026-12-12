@@ -37,7 +37,7 @@ class AboutScreenshotTest(private val dark: Boolean) {
             .openRawResource(R.raw.apache_2_0).bufferedReader().use { it.readText() }
 
     @Test
-    fun about() = shot("about") { AboutScreen("0.0.1-debug", {}, {}) }
+    fun about() = shot("about") { AboutScreen("0.0.1-debug", {}, {}, {}) }
 
     @Test
     fun license() = shot("license") { LicenseScreen(license, "Apache License 2.0", {}) }

@@ -4,6 +4,9 @@
     <string name="about_back">Back</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_summary">A personal finance app. Your data stays on this phone, except where you put backups or exports yourself.</string>
+    <string name="about_help">Help</string>
+    <string name="about_help_hint">How to use the app, screen by screen. Opens in the browser.</string>
+    <string name="about_help_url">https://github.com/helsing85/talarek-finance/blob/main/help/en/README.md</string>
     <string name="about_libraries">Open-source libraries</string>
     <string name="about_libraries_intro">The app is built with these libraries. Tap a licence to read it.</string>
     <string name="about_license_title">Apache License 2.0</string>

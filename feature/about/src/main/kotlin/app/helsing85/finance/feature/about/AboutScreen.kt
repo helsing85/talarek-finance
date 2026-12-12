@@ -4,6 +4,8 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -12,6 +14,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.HelpOutline
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -26,8 +30,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavKey
@@ -65,6 +71,8 @@ fun AboutRoute(onBack: () -> Unit) {
     val version = remember {
         runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull().orEmpty()
     }
+    val uriHandler = LocalUriHandler.current
+    val helpUrl = stringResource(R.string.about_help_url)
     var reading by rememberSaveable { mutableStateOf<License?>(null) }
     val license = reading
     if (license?.text != null) {
@@ -72,7 +80,8 @@ fun AboutRoute(onBack: () -> Unit) {
         BackHandler { reading = null }
         LicenseScreen(text, stringResource(license.title), onBack = { reading = null })
     } else {
-        AboutScreen(version, onBack, onOpenLicense = { reading = it })
+        // No browser: nothing happens rather than a crash.
+        AboutScreen(version, onBack, onOpenHelp = { runCatching { uriHandler.openUri(helpUrl) } }, onOpenLicense = { reading = it })
     }
 }
 
@@ -88,7 +97,7 @@ private fun BackBar(title: String, onBack: () -> Unit) {
 }
 
 @Composable
-fun AboutScreen(version: String, onBack: () -> Unit, onOpenLicense: (License) -> Unit) {
+fun AboutScreen(version: String, onBack: () -> Unit, onOpenHelp: () -> Unit, onOpenLicense: (License) -> Unit) {
     Scaffold(topBar = { BackBar(stringResource(R.string.about_title), onBack) }) { padding ->
         LazyColumn(Modifier.fillMaxSize().padding(padding)) {
             item {
@@ -97,6 +106,7 @@ fun AboutScreen(version: String, onBack: () -> Unit, onOpenLicense: (License) ->
                     Text(stringResource(R.string.about_version, version), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(stringResource(R.string.about_summary), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp))
                 }
+                HelpRow(onOpenHelp)
                 HorizontalDivider()
                 Text(
                     stringResource(R.string.about_libraries),
@@ -128,6 +138,22 @@ fun AboutScreen(version: String, onBack: () -> Unit, onOpenLicense: (License) ->
                 }
             }
         }
+    }
+}
+
+/** Opens the help pages on the web, in the app's language. */
+@Composable
+private fun HelpRow(onOpenHelp: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().clickable(onClick = onOpenHelp).padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(Icons.AutoMirrored.Filled.HelpOutline, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+        Column(Modifier.weight(1f).padding(horizontal = 16.dp)) {
+            Text(stringResource(R.string.about_help), style = MaterialTheme.typography.bodyLarge)
+            Text(stringResource(R.string.about_help_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, modifier = Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 

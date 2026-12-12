@@ -46,4 +46,4 @@ See [Schedules](schedules.md).
 
 ## About
 
-The app's version, its licence (GPL-3.0) and the libraries it uses, each with its licence.
+The app's version, **Help**, which opens these pages in the browser, in the app's language, and the libraries the app uses, each with its licence.
