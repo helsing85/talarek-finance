@@ -13,7 +13,6 @@
     <string name="transactions_skip_hint">Przenieś plan na następny termin bez transakcji</string>
     <string name="transactions_skip_question">Pominąć transakcję z terminem %1$s? Jej plan przejdzie do następnego terminu.</string>
     <string name="transactions_edit_schedule">Edytuj zaplanowaną</string>
-    <string name="transactions_balance_after">Saldo %1$s</string>
     <string name="transactions_edit_account">Edytuj konto</string>
     <string name="transactions_filter_all">Wszystkie</string>
     <string name="transactions_filter_this_month">Ten miesiąc</string>

@@ -9,7 +9,7 @@ Tap an account to see its transactions, newest first. Each row shows the date, t
 ![An account's transactions](../images/en/transactions-1-list.png)
 
 - **The chips** at the top filter the list: All, Unreconciled, This month, Last month.
-- **Scheduled** at the top lists the coming repetitions of [schedules](schedules.md), for the days set in Settings → Days ahead on account lists. A red date is overdue; a bell means its reminder is due.
+- **Scheduled** at the top lists the coming repetitions of [schedules](schedules.md), for the days set in Settings → Days ahead on account lists. Under each amount is the balance expected after it. A red date is overdue; a bell means its reminder is due.
 - **Dated ahead**: a transaction entered before its date (a transfer set up for a later day) has an hourglass by its date. The **Today** line parts it from the rest, and today's balance leaves it out until its day.
 - **Status marks** at the end of a row: a circle with a tick is cleared, a full tick reconciled; void transactions are crossed out and count for nothing.
 

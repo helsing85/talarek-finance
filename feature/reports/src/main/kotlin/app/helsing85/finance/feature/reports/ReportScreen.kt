@@ -84,6 +84,7 @@ import app.helsing85.finance.core.designsystem.ScheduledDateLine
 import app.helsing85.finance.core.designsystem.scheduledRowColor
 import app.helsing85.finance.core.designsystem.LocalMoneyColors
 import app.helsing85.finance.core.designsystem.AmountWithStatus
+import app.helsing85.finance.core.designsystem.RowBalance
 import app.helsing85.finance.core.designsystem.MoneyText
 import app.helsing85.finance.core.designsystem.rowAmountStyle
 import app.helsing85.finance.core.designsystem.categoryColor
@@ -706,7 +707,7 @@ private fun TransactionsBody(state: ReportUiState, body: ReportBody.Transactions
                     Column(horizontalAlignment = Alignment.End) {
                         // The mark goes on the date's line, the amount beside the payee.
                         AmountWithStatus(line.amountMinor, state.currency, state.exponent, line.status)
-                        MoneyText(line.runningMinor, state.currency, state.exponent, style = MaterialTheme.typography.bodySmall, colored = false)
+                        RowBalance(line.runningMinor, state.currency, state.exponent)
                     }
                 }
                 HorizontalDivider()

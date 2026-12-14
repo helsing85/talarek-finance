@@ -140,6 +140,16 @@ class SftpViewModel @Inject constructor(
         viewModelScope.launch { settings.forgetTrust() }
     }
 
+    fun forgetPassword() {
+        message.value = null
+        viewModelScope.launch { settings.forgetPassword() }
+    }
+
+    fun forgetKey() {
+        message.value = null
+        viewModelScope.launch { settings.forgetKey() }
+    }
+
     fun dismissTrust() {
         trust.value = null
     }

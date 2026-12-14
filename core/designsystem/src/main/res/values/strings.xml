@@ -17,6 +17,7 @@
     <string name="calculator_negative">Below zero: an amount has no sign; choose expense or income instead</string>
     <string name="row_project">Project</string>
     <string name="row_dated_ahead">Dated ahead</string>
+    <string name="row_balance_after">Balance %1$s</string>
     <string name="status_unreconciled">Unreconciled</string>
     <string name="status_void">Void</string>
     <string name="row_no_category">No category</string>

@@ -43,6 +43,8 @@ Backups kept only inside the app are lost if the app is uninstalled, so keep cop
 
 Uploads wait for a network connection.
 
+**Forget** deletes the saved password, this phone's key or the trusted server key, after asking. Nothing is sent until you give a password again, make a new key or trust the server again. A forgotten key's line stays in `authorized_keys` on the server until you remove it there.
+
 ## Importing from Cash Droid
 
 **Import from Cash Droid** copies Cash Droid's data into the app from its folder or from one of its backups, and checks every balance. See [Getting started](getting-started.md#moving-from-cash-droid).

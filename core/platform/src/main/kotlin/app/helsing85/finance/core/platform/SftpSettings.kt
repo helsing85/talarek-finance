@@ -105,6 +105,22 @@ class SftpSettings(private val context: Context) {
         context.sftpStore.edit { forgetTrust(it) }
     }
 
+    /** Deletes the saved password; nothing is sent with it until one is typed again. */
+    suspend fun forgetPassword() {
+        context.sftpStore.edit { it.remove(SEALED_PASSWORD) }
+    }
+
+    /**
+     * Deletes this phone's key, both halves; nothing is sent with a key until a new one is made. Its line stays in the
+     * server's `authorized_keys` until the user removes it there.
+     */
+    suspend fun forgetKey() {
+        context.sftpStore.edit {
+            it.remove(SEALED_PRIVATE_KEY)
+            it.remove(PUBLIC_KEY)
+        }
+    }
+
     suspend fun setSend(kind: UploadKind, on: Boolean) {
         context.sftpStore.edit { it[sendKey(kind)] = on }
     }

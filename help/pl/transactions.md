@@ -9,7 +9,7 @@ Stuknij konto, aby zobaczyć jego transakcje, od najnowszych. Każdy wiersz poka
 ![Transakcje konta](../images/pl/transactions-1-list.png)
 
 - **Chipy** u góry filtrują listę: Wszystkie, Nieuzgodniona, Ten miesiąc, Zeszły miesiąc.
-- **Zaplanowane** u góry pokazuje nadchodzące powtórzenia [zaplanowanych transakcji](schedules.md) na tyle dni, ile ustawiono w Ustawienia → Dni naprzód na listach kont. Czerwona data oznacza zaległość; dzwonek, że nadszedł czas przypomnienia.
+- **Zaplanowane** u góry pokazuje nadchodzące powtórzenia [zaplanowanych transakcji](schedules.md) na tyle dni, ile ustawiono w Ustawienia → Dni naprzód na listach kont. Pod każdą kwotą jest saldo oczekiwane po niej. Czerwona data oznacza zaległość; dzwonek, że nadszedł czas przypomnienia.
 - **Z datą w przyszłości**: transakcja wpisana przed swoją datą (np. przelew ustawiony na późniejszy dzień) ma klepsydrę przy dacie. Oddziela ją linia **Dziś**, a dzisiejsze saldo nie obejmuje jej aż do jej dnia.
 - **Znaczniki statusu** na końcu wiersza: kółko z ptaszkiem to transakcja rozliczona, pełny ptaszek uzgodniona; anulowane są przekreślone i nie liczą się wcale.
 

@@ -15,6 +15,7 @@
     <string name="calculator_negative">Poniżej zera: kwota nie ma znaku; wybierz wydatek lub przychód</string>
     <string name="row_project">Projekt</string>
     <string name="row_dated_ahead">Z datą w przyszłości</string>
+    <string name="row_balance_after">Saldo %1$s</string>
     <string name="status_unreconciled">Nieuzgodniona</string>
     <string name="status_void">Anulowana</string>
     <string name="row_no_category">Bez kategorii</string>

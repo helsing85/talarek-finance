@@ -11,6 +11,7 @@ import app.helsing85.finance.core.model.ScheduleId
 import app.helsing85.finance.core.model.Transaction
 import app.helsing85.finance.core.model.TransactionId
 import app.helsing85.finance.core.model.TransactionStatus.UNRECONCILED
+import app.helsing85.finance.core.model.TransactionStatus.VOID
 import app.helsing85.finance.core.model.TransferLeg
 import com.google.common.truth.Truth.assertThat
 import java.time.DayOfWeek
@@ -55,5 +56,28 @@ class ScheduledLinesTest {
         assertThat(lines(1, transfer).single().reminderDue).isTrue()
         assertThat(lines(2, transfer).single().reminderDue).isFalse()
         assertThat(lines(1, schedule(4) { it }).single().reminderDue).isFalse()
+    }
+
+    @Test
+    fun `coming lines carry the balance on from the newest transaction, soonest first`() {
+        val rent = schedule(5) { it }
+        val salary = schedule(6) { it.copy(date = day.minusDays(3), amountMinor = 5000, payee = "Employer") }
+        val shown = withBalances(lines(1, rent, salary), start = 20000)
+        assertThat(shown.map { it.payee }).containsExactly("Employer", "Landlord").inOrder()
+        assertThat(shown.map { it.balanceMinor }).containsExactly(25000L, 24000L).inOrder()
+    }
+
+    @Test
+    fun `a void repetition adds nothing to the balance`() {
+        val void = schedule(7) { it.copy(date = day.minusDays(1), status = VOID) }
+        val shown = withBalances(lines(1, void, schedule(8) { it }), start = 3000)
+        assertThat(shown.map { it.balanceMinor }).containsExactly(3000L, 2000L).inOrder()
+    }
+
+    @Test
+    fun `money a scheduled transfer brings in counts on the receiving account, from zero when it has nothing yet`() {
+        val transfer = schedule(9) { it.copy(categoryId = null, transfer = TransferLeg(AccountId(2), 1200, UNRECONCILED)) }
+        assertThat(withBalances(lines(2, transfer), start = 0).single().balanceMinor).isEqualTo(1200)
+        assertThat(withBalances(lines(1, transfer), start = 0).single().balanceMinor).isEqualTo(-1000)
     }
 }

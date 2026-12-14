@@ -80,8 +80,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -93,6 +91,7 @@ import app.helsing85.finance.core.designsystem.DotText
 import app.helsing85.finance.core.designsystem.PayeeLine
 import app.helsing85.finance.core.designsystem.ScheduledDateLine
 import app.helsing85.finance.core.designsystem.scheduledRowColor
+import app.helsing85.finance.core.designsystem.RowBalance
 import app.helsing85.finance.core.designsystem.categoryColor
 import app.helsing85.finance.core.designsystem.isDarkTheme
 import app.helsing85.finance.core.designsystem.transferDotColor
@@ -473,15 +472,7 @@ private fun LineRow(
         Column(horizontalAlignment = Alignment.End) {
             // The mark goes on the date's line, the amount beside the payee.
             AmountWithStatus(line.amountMinor, currencyCode, exponent, line.status)
-            // Only the amount shows; a screen reader still says what it is.
-            val balance = formatMoney(line.balanceMinor, currencyCode, exponent)
-            val spoken = stringResource(R.string.transactions_balance_after, balance)
-            Text(
-                balance,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.semantics { contentDescription = spoken },
-            )
+            RowBalance(line.balanceMinor, currencyCode, exponent)
         }
     }
 }
@@ -610,7 +601,7 @@ private fun ListHeading(text: String) {
 
 /**
  * Like a transaction's row, but tinted across its width with the schedule icon by its date, so it is told apart
- * anywhere in a long list; an overdue date is red, and there is no balance.
+ * anywhere in a long list; an overdue date is red. The balance under the amount is the one expected after it.
  */
 @Composable
 internal fun ScheduledRow(line: ScheduledLine, currencyCode: String, exponent: Int, onClick: () -> Unit) {
@@ -629,6 +620,7 @@ internal fun ScheduledRow(line: ScheduledLine, currencyCode: String, exponent: I
         Column(horizontalAlignment = Alignment.End) {
             // The mark goes on the date's line, the amount beside the payee.
             AmountWithStatus(line.amountMinor, currencyCode, exponent, line.status)
+            RowBalance(line.balanceMinor, currencyCode, exponent)
         }
     }
 }

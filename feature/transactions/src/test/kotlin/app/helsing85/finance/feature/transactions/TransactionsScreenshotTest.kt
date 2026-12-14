@@ -69,9 +69,9 @@ class TransactionsScreenshotTest(private val dark: Boolean) {
             previewTransactions.copy(
                 scheduled = listOf(
                     // Newest first, as the view model hands them over.
-                    ScheduledLine("c", 3, app.helsing85.finance.core.domain.schedule.Occurrence(today.plusDays(9), 1), "Employer", null, LineKind.Category("Salary", 0xFF4CAF50.toInt()), 820000),
-                    ScheduledLine("b", 2, app.helsing85.finance.core.domain.schedule.Occurrence(today.plusDays(5), 1), null, "Monthly", LineKind.TransferTo("Savings"), -50000, status = app.helsing85.finance.core.model.TransactionStatus.CLEARED, reminderDue = true),
-                    ScheduledLine("a", 1, app.helsing85.finance.core.domain.schedule.Occurrence(today.minusDays(2), 1), "Electricity", null, LineKind.Category("Home", 0xFF3F51B5.toInt()), -18250, reminderDue = true),
+                    ScheduledLine("c", 3, app.helsing85.finance.core.domain.schedule.Occurrence(today.plusDays(9), 1), "Employer", null, LineKind.Category("Salary", 0xFF4CAF50.toInt()), 820000, balanceMinor = 1741050),
+                    ScheduledLine("b", 2, app.helsing85.finance.core.domain.schedule.Occurrence(today.plusDays(5), 1), null, "Monthly", LineKind.TransferTo("Savings"), -50000, status = app.helsing85.finance.core.model.TransactionStatus.CLEARED, reminderDue = true, balanceMinor = 921050),
+                    ScheduledLine("a", 1, app.helsing85.finance.core.domain.schedule.Occurrence(today.minusDays(2), 1), "Electricity", null, LineKind.Category("Home", 0xFF3F51B5.toInt()), -18250, reminderDue = true, balanceMinor = 971050),
                 ),
             ),
             {}, {}, {}, {},

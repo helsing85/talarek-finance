@@ -43,6 +43,8 @@ Kopie trzymane tylko w aplikacji przepadną, jeśli aplikacja zostanie odinstalo
 
 Wysyłanie czeka na połączenie z siecią.
 
+**Zapomnij** usuwa zapisane hasło, klucz tego telefonu albo zaufany klucz serwera, po pytaniu. Nic nie zostanie wysłane, dopóki nie podasz hasła, nie utworzysz nowego klucza albo ponownie nie zaufasz serwerowi. Wiersz zapomnianego klucza zostaje w `authorized_keys` na serwerze, dopóki go tam nie usuniesz.
+
 ## Import z Cash Droid
 
 **Import z Cash Droid** kopiuje dane Cash Droid do aplikacji z jego folderu albo z jednej z jego kopii zapasowych i sprawdza każde saldo. Zob. [Pierwsze kroki](getting-started.md#przejście-z-cash-droid).

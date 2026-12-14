@@ -145,6 +145,8 @@ class DataToolsScreenshotTest(private val dark: Boolean) {
         user = "backup",
         folder = "/srv/backup/talarek",
         hasPassword = true,
+        // Made up: not a real key.
+        trusted = app.helsing85.finance.core.sftp.ServerKey("ecdsa-sha2-nistp256", "AAAAE2VjZHNhLXNoYTItbmlzdHAyNTY="),
         send = setOf(app.helsing85.finance.core.platform.UploadKind.MANUAL_BACKUP, app.helsing85.finance.core.platform.UploadKind.AUTOMATIC_BACKUP),
     )
 
@@ -179,5 +181,20 @@ class DataToolsScreenshotTest(private val dark: Boolean) {
             ),
             SftpActions(),
         )
+    }
+
+    @Test
+    fun sftpForgetKey() = shot("sftp-forget-key") {
+        ForgetDialog(R.string.sftp_forget_key_title, R.string.sftp_forget_key_text, {}, {})
+    }
+
+    @Test
+    fun sftpPasswordEmpty() = shot("sftp-password-empty") {
+        SftpScreen(SftpUiState(SftpForm("nas.local", "22", "backup", "/srv/backup/talarek"), sftpServer.copy(hasPassword = false)), SftpActions())
+    }
+
+    @Test
+    fun sftpPasswordTyping() = shot("sftp-password-typing") {
+        SftpScreen(SftpUiState(SftpForm("nas.local", "22", "backup", "/srv/backup/talarek", password = "made-up"), sftpServer), SftpActions())
     }
 }

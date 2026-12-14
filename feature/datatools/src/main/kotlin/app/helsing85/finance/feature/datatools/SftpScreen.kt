@@ -14,7 +14,10 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import app.helsing85.finance.core.designsystem.labelInGapAbove
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -61,6 +64,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -88,6 +94,8 @@ class SftpActions(
     val onTrust: (TrustQuestion) -> Unit = {},
     val onDismissTrust: () -> Unit = {},
     val onForgetTrust: () -> Unit = {},
+    val onForgetPassword: () -> Unit = {},
+    val onForgetKey: () -> Unit = {},
     val onSend: (UploadKind, Boolean) -> Unit = { _, _ -> },
     val onSendLast: (UploadKind) -> Unit = {},
 )
@@ -116,6 +124,8 @@ fun SftpRoute(onBack: () -> Unit, viewModel: SftpViewModel = hiltViewModel()) {
                 onTrust = { question -> viewModel.trust(question.key) },
                 onDismissTrust = viewModel::dismissTrust,
                 onForgetTrust = viewModel::forgetTrust,
+                onForgetPassword = viewModel::forgetPassword,
+                onForgetKey = viewModel::forgetKey,
                 onSend = { kind, on ->
                     viewModel.setSend(kind, on)
                     if (on && !Reminders.canNotify(context) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -136,8 +146,7 @@ private fun shareKey(context: Context, key: String) {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SftpScreen(state: SftpUiState, actions: SftpActions) {
-    var confirmNewKey by remember { mutableStateOf(false) }
-    var confirmForget by remember { mutableStateOf(false) }
+    var forgetting by remember { mutableStateOf<Forgetting?>(null) }
     val preferences = state.preferences
     val form = state.form
     Scaffold(
@@ -206,41 +215,12 @@ fun SftpScreen(state: SftpUiState, actions: SftpActions) {
             }
             Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 when (preferences.method) {
-                    SftpMethod.PASSWORD -> {
-                        // A saved password shows as a line; Change opens an empty field, as the saved one is never shown.
-                        var changing by remember { mutableStateOf(false) }
-                        if (preferences.hasPassword && !changing) {
-                            StatusLine(
-                                Icons.Filled.Lock,
-                                stringResource(R.string.sftp_password),
-                                stringResource(R.string.sftp_password_saved),
-                                stringResource(R.string.sftp_change),
-                            ) { changing = true }
-                        } else {
-                            // Hidden each time the field opens; not kept when the screen turns.
-                            var shown by remember { mutableStateOf(false) }
-                            OutlinedTextField(
-                                form.password,
-                                { value -> actions.onEdit { it.copy(password = value) } },
-                                label = { Text(stringResource(R.string.sftp_password)) },
-                                singleLine = true,
-                                visualTransformation = if (shown) VisualTransformation.None else PasswordVisualTransformation(),
-                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                                trailingIcon = { ShowPasswordButton(shown) { shown = !shown } },
-                                modifier = Modifier.fillMaxWidth(),
-                            )
-                            if (preferences.hasPassword) {
-                                // What is typed is saved as it is typed, so once something is, the button only closes the field.
-                                TextButton(
-                                    onClick = {
-                                        changing = false
-                                        actions.onEdit { it.copy(password = "") }
-                                    },
-                                    modifier = Modifier.align(Alignment.End),
-                                ) { Text(stringResource(if (form.password.isEmpty()) R.string.sftp_cancel else R.string.sftp_done)) }
-                            }
-                        }
-                    }
+                    SftpMethod.PASSWORD -> PasswordLine(
+                        saved = preferences.hasPassword,
+                        typed = form.password,
+                        onType = { value -> actions.onEdit { it.copy(password = value) } },
+                        onForget = { forgetting = Forgetting.PASSWORD },
+                    )
                     SftpMethod.KEY -> {
                         val key = preferences.publicKey
                         if (key == null) {
@@ -256,7 +236,8 @@ fun SftpScreen(state: SftpUiState, actions: SftpActions) {
                                     Text(key, fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(8.dp))
                                 }
                             }
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            // A new key is Forget, then Create key. Forget wraps to a line of its own if the row is ever full.
+                            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 OutlinedButton(onClick = { actions.onCopyKey(key) }) {
                                     Icon(Icons.Filled.ContentCopy, contentDescription = null)
                                     Text(stringResource(R.string.sftp_key_copy), Modifier.padding(start = 8.dp))
@@ -265,7 +246,9 @@ fun SftpScreen(state: SftpUiState, actions: SftpActions) {
                                     Icon(Icons.Filled.Share, contentDescription = null)
                                     Text(stringResource(R.string.sftp_key_share), Modifier.padding(start = 8.dp))
                                 }
-                                TextButton(onClick = { confirmNewKey = true }) { Text(stringResource(R.string.sftp_key_new)) }
+                                // At the right end, in one column with the other lines' Forget.
+                                Spacer(Modifier.weight(1f))
+                                TextButton(onClick = { forgetting = Forgetting.KEY }) { Text(stringResource(R.string.sftp_forget)) }
                             }
                         }
                     }
@@ -277,7 +260,7 @@ fun SftpScreen(state: SftpUiState, actions: SftpActions) {
                         it.fingerprint,
                         stringResource(R.string.sftp_forget),
                         monospace = true,
-                    ) { confirmForget = true }
+                    ) { forgetting = Forgetting.TRUST }
                 }
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Button(onClick = actions.onTest, enabled = state.message != SftpMessage.Testing) { Text(stringResource(R.string.sftp_test)) }
@@ -335,33 +318,97 @@ fun SftpScreen(state: SftpUiState, actions: SftpActions) {
             dismissButton = { TextButton(onClick = actions.onDismissTrust) { Text(stringResource(R.string.sftp_cancel)) } },
         )
     }
-    if (confirmForget) {
-        AlertDialog(
-            onDismissRequest = { confirmForget = false },
-            title = { Text(stringResource(R.string.sftp_forget_title)) },
-            text = { Text(stringResource(R.string.sftp_forget_text)) },
-            confirmButton = {
-                TextButton(onClick = { confirmForget = false; actions.onForgetTrust() }) { Text(stringResource(R.string.sftp_forget)) }
-            },
-            dismissButton = { TextButton(onClick = { confirmForget = false }) { Text(stringResource(R.string.sftp_cancel)) } },
-        )
+    forgetting?.let { what ->
+        val (title, text, forget) = when (what) {
+            Forgetting.TRUST -> Triple(R.string.sftp_forget_title, R.string.sftp_forget_text, actions.onForgetTrust)
+            Forgetting.PASSWORD -> Triple(R.string.sftp_forget_password_title, R.string.sftp_forget_password_text, actions.onForgetPassword)
+            Forgetting.KEY -> Triple(R.string.sftp_forget_key_title, R.string.sftp_forget_key_text, actions.onForgetKey)
+        }
+        ForgetDialog(title, text, onForget = { forgetting = null; forget() }, onCancel = { forgetting = null })
     }
-    if (confirmNewKey) {
-        AlertDialog(
-            onDismissRequest = { confirmNewKey = false },
-            title = { Text(stringResource(R.string.sftp_key_new_title)) },
-            text = { Text(stringResource(R.string.sftp_key_new_text)) },
-            confirmButton = {
-                TextButton(onClick = { confirmNewKey = false; actions.onNewKey() }) { Text(stringResource(R.string.sftp_key_new)) }
-            },
-            dismissButton = { TextButton(onClick = { confirmNewKey = false }) { Text(stringResource(R.string.sftp_cancel)) } },
-        )
+}
+
+/**
+ * The password as one line of the same height whatever its state, so nothing below it moves: the lock, then either the
+ * saved password with Change and Forget, or the field, with Done once something is typed (typing saves at once, so Done
+ * only closes it) or Cancel after Change, in a slot of one width. The field stays open while it holds text, or the first letter would close it.
+ * Its label hangs into the gap above, so the field takes the same height as the saved line.
+ */
+@Composable
+private fun PasswordLine(saved: Boolean, typed: String, onType: (String) -> Unit, onForget: () -> Unit) {
+    var changing by remember { mutableStateOf(false) }
+    Row(Modifier.fillMaxWidth().height(56.dp), verticalAlignment = Alignment.CenterVertically) {
+        Icon(Icons.Filled.Lock, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (saved && !changing && typed.isEmpty()) {
+            Column(Modifier.weight(1f).padding(horizontal = 16.dp)) {
+                Text(stringResource(R.string.sftp_password), style = MaterialTheme.typography.bodyLarge)
+                Text(stringResource(R.string.sftp_password_saved), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
+            }
+            TextButton(onClick = { changing = true }) { Text(stringResource(R.string.sftp_change)) }
+            TextButton(onClick = onForget) { Text(stringResource(R.string.sftp_forget)) }
+        } else {
+            // Hidden each time the field opens; not kept when the screen turns.
+            var shown by remember { mutableStateOf(false) }
+            OutlinedTextField(
+                typed,
+                onType,
+                label = { Text(stringResource(R.string.sftp_password)) },
+                singleLine = true,
+                visualTransformation = if (shown) VisualTransformation.None else PasswordVisualTransformation(),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                trailingIcon = { ShowPasswordButton(shown) { shown = !shown } },
+                modifier = Modifier.weight(1f).padding(start = 16.dp).labelInGapAbove(),
+            )
+            // The button keeps one width, the longer of Cancel and Done, and its place even when hidden (nothing saved
+            // yet), so the field never changes width.
+            val cancel = typed.isEmpty()
+            TextButton(
+                onClick = {
+                    changing = false
+                    onType("")
+                },
+                enabled = saved,
+                modifier = Modifier.padding(start = 8.dp).alpha(if (saved) 1f else 0f),
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Text(
+                        stringResource(R.string.sftp_cancel),
+                        Modifier.alpha(if (cancel) 1f else 0f).then(if (cancel) Modifier else Modifier.clearAndSetSemantics {}),
+                    )
+                    Text(
+                        stringResource(R.string.sftp_done),
+                        Modifier.alpha(if (cancel) 0f else 1f).then(if (cancel) Modifier.clearAndSetSemantics {} else Modifier),
+                    )
+                }
+            }
+        }
     }
+}
+
+/** What a Forget asks about first: the trusted server key, the saved password or this phone's key. */
+private enum class Forgetting { TRUST, PASSWORD, KEY }
+
+@Composable
+internal fun ForgetDialog(title: Int, text: Int, onForget: () -> Unit, onCancel: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onCancel,
+        title = { Text(stringResource(title)) },
+        text = { Text(stringResource(text)) },
+        confirmButton = { TextButton(onClick = onForget) { Text(stringResource(R.string.sftp_forget)) } },
+        dismissButton = { TextButton(onClick = onCancel) { Text(stringResource(R.string.sftp_cancel)) } },
+    )
 }
 
 /** What is saved, as a line: an [icon], its [title] and [value], and one [action] at the end. */
 @Composable
-private fun StatusLine(icon: ImageVector, title: String, value: String, action: String, monospace: Boolean = false, onAction: () -> Unit) {
+private fun StatusLine(
+    icon: ImageVector,
+    title: String,
+    value: String,
+    action: String,
+    monospace: Boolean = false,
+    onAction: () -> Unit,
+) {
     Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         Column(Modifier.weight(1f).padding(horizontal = 16.dp)) {

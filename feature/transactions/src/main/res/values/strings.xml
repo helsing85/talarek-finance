@@ -13,7 +13,6 @@
     <string name="transactions_skip_hint">Move the schedule on to its next date without a transaction</string>
     <string name="transactions_skip_question">Skip the transaction due on %1$s? Its schedule moves on to its next date.</string>
     <string name="transactions_edit_schedule">Edit schedule</string>
-    <string name="transactions_balance_after">Balance %1$s</string>
     <string name="transactions_edit_account">Edit account</string>
     <string name="transactions_filter_all">All</string>
     <string name="transactions_filter_this_month">This month</string>

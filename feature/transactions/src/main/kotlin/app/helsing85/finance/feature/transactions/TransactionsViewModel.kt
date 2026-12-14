@@ -61,11 +61,15 @@ class TransactionsViewModel @AssistedInject constructor(
             val scheduled = if (!lists.show) {
                 emptyList()
             } else {
-                scheduledLines(
-                    repetitionsIn(scheduleList, AccountId(accountId), LocalDate.now().plusDays(lists.daysAhead.toLong()), schedules.weekStart),
-                    accountNames = overview.accounts.associate { it.id to it.name },
-                    categories = categories.associateBy { it.id },
-                    projects = projects.associateBy { it.id },
+                withBalances(
+                    scheduledLines(
+                        repetitionsIn(scheduleList, AccountId(accountId), LocalDate.now().plusDays(lists.daysAhead.toLong()), schedules.weekStart),
+                        accountNames = overview.accounts.associate { it.id to it.name },
+                        categories = categories.associateBy { it.id },
+                        projects = projects.associateBy { it.id },
+                    ),
+                    // The ledger's newest line holds the balance after every stored transaction.
+                    start = ledger.firstOrNull()?.balanceMinor ?: 0L,
                     // Newest first, as the transactions below them, so the dates run on down the whole list.
                 ).asReversed()
             }
