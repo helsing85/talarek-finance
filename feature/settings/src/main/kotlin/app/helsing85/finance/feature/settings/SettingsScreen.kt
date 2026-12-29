@@ -25,6 +25,8 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.compose.ui.platform.LocalContext
 import android.provider.Settings
 import android.content.Intent
+import android.content.ActivityNotFoundException
+import android.app.admin.DevicePolicyManager
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -133,11 +135,18 @@ fun SettingsRoute(
     val language = remember { AppLanguage.current(context) }
     val state = stored.copy(language = language)
     var noScreenLock by remember { mutableStateOf(false) }
+    // Sent to Android's settings to set a screen lock: coming back with one, turning the lock on carries on.
+    var settingScreenLock by rememberSaveable { mutableStateOf(false) }
     val lockTitle = stringResource(R.string.settings_lock_prompt)
     // Checked again on coming back, as the user may have changed it in Android's settings meanwhile.
     var allowed by remember { mutableStateOf(Reminders.canNotify(context)) }
     LifecycleResumeEffect(Unit) {
         allowed = Reminders.canNotify(context)
+        if (settingScreenLock) {
+            settingScreenLock = false
+            val activity = context.findActivity()
+            if (activity != null && AppLock.canLock(context)) AppLock.ask(activity, lockTitle) { viewModel.setLockOn(true) }
+        }
         onPauseOrDispose { }
     }
     SettingsScreen(
@@ -178,10 +187,29 @@ fun SettingsRoute(
         AlertDialog(
             onDismissRequest = { noScreenLock = false },
             text = { Text(stringResource(R.string.settings_lock_needs_screen_lock)) },
-            confirmButton = { TextButton({ noScreenLock = false }) { Text(stringResource(R.string.settings_ok)) } },
+            confirmButton = {
+                TextButton({
+                    noScreenLock = false
+                    settingScreenLock = openScreenLockSettings(context)
+                }) { Text(stringResource(R.string.settings_lock_set_screen_lock)) }
+            },
+            dismissButton = { TextButton({ noScreenLock = false }) { Text(stringResource(R.string.settings_cancel)) } },
         )
     }
 }
+
+/**
+ * Opens Android's choice of a screen lock, or else its security settings, or else its settings; false if none opens.
+ */
+private fun openScreenLockSettings(context: Context): Boolean =
+    listOf(DevicePolicyManager.ACTION_SET_NEW_PASSWORD, Settings.ACTION_SECURITY_SETTINGS, Settings.ACTION_SETTINGS).any { action ->
+        try {
+            context.startActivity(Intent(action))
+            true
+        } catch (_: ActivityNotFoundException) {
+            false
+        }
+    }
 
 /** Every option in one place, in sections; each row shows its current value and changes it in a dialog or a switch. */
 @OptIn(ExperimentalMaterial3Api::class)

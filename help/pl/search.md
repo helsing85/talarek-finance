@@ -4,7 +4,7 @@
 
 Lupa na liście kont szuka we wszystkich kontach; lupa na liście konta szuka tylko w nim.
 
-Wpisz kilka liter: aplikacja przeszukuje kontrahentów, notatki, kategorie i projekty i pokazuje każdą pasującą transakcję lub pozycję podziału. Wiersz pod polem podaje liczbę wyników i sumę ich kwot, osobno dla każdej waluty.
+Pole jest gotowe do pisania od razu po otwarciu wyszukiwania. Wpisz kilka liter: aplikacja przeszukuje kontrahentów, notatki, kategorie i projekty i pokazuje każdą pasującą transakcję lub pozycję podziału. Wiersz pod polem podaje liczbę wyników i sumę ich kwot, osobno dla każdej waluty.
 
 ![Wyniki wyszukiwania](../images/pl/search-1-results.png)
 

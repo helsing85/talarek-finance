@@ -6,6 +6,8 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideInHorizontally
 import kotlinx.coroutines.flow.first
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.biometric.BiometricPrompt
 import kotlinx.coroutines.flow.MutableStateFlow
 import app.helsing85.finance.core.platform.ScheduleSettings
 import app.helsing85.finance.core.platform.Reminders
@@ -182,7 +184,11 @@ class MainActivity : FragmentActivity() {
                     when (locked) {
                         null -> BlankScreen()
                         true -> {
-                            LaunchedEffect(Unit) { askToUnlock() }
+                            // Each time the app is fully in front: asked earlier, Android may show nothing, and the lock
+                            // screen may have stayed up while the app was away, so asking only when it appears is not enough.
+                            LaunchedEffect(resumes.intValue) {
+                                if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) && !askedThisVisit) askToUnlock()
+                            }
                             LockScreen(onUnlock = ::askToUnlock, onBack = { moveTaskToBack(true) })
                         }
                         false -> Unit
@@ -192,8 +198,43 @@ class MainActivity : FragmentActivity() {
         }
     }
 
+    /** Counts the times the app came fully to the front, so that the lock screen can ask again each time. */
+    private val resumes = mutableIntStateOf(0)
+
+    /** A prompt is open; another would only stack on it. */
+    private var prompting = false
+
+    /** The prompt came up since the app was last brought to the front, so a cancel is not answered by a new prompt. */
+    private var askedThisVisit = false
+
+    /** The app went to the background with the prompt open, which Android then closes, at times only once the app is back. */
+    private var leftWhilePrompting = false
+
     private fun askToUnlock() {
-        AppLock.ask(this, getString(R.string.lock_prompt)) { appLock.unlock() }
+        if (prompting) return
+        prompting = true
+        askedThisVisit = true
+        leftWhilePrompting = false
+        AppLock.ask(
+            this,
+            getString(R.string.lock_prompt),
+            onError = { code ->
+                prompting = false
+                if (leftWhilePrompting) {
+                    // Closed by leaving: ask again now if the app is already back, or else when it comes back.
+                    askedThisVisit = false
+                    resumes.intValue++
+                } else if (code == BiometricPrompt.ERROR_CANCELED) {
+                    // Closed by Android, not by a cancel: ask again on the next visit.
+                    askedThisVisit = false
+                }
+                leftWhilePrompting = false
+            },
+        ) {
+            prompting = false
+            leftWhilePrompting = false
+            appLock.unlock()
+        }
     }
 
     override fun onStart() {
@@ -201,10 +242,16 @@ class MainActivity : FragmentActivity() {
         lifecycleScope.launch { appLock.onReturn(SystemClock.elapsedRealtime()) }
     }
 
+    override fun onResume() {
+        super.onResume()
+        resumes.intValue++
+    }
+
     override fun onStop() {
         super.onStop()
         // Turning the phone is not leaving.
         if (!isChangingConfigurations) appLock.onLeave(SystemClock.elapsedRealtime())
+        if (prompting) leftWhilePrompting = true else askedThisVisit = false
     }
 
     override fun onNewIntent(intent: Intent) {

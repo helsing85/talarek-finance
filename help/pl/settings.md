@@ -41,7 +41,7 @@ Zob. [Zaplanowane](schedules.md).
 
 ![Bezpieczeństwo](../images/pl/settings-2-security.png)
 
-- **Blokuj aplikację**: przy otwieraniu aplikacji prosi o odcisk palca lub blokadę ekranu telefonu. **Ponowna blokada** wybiera, czy blokuje ją wyjście z aplikacji, czy tylko nowe uruchomienie.
+- **Blokuj aplikację**: aplikacja odblokowuje się tak samo jak telefon, odciskiem palca, jeśli jest ustawiony, albo blokadą ekranu telefonu. Bez blokady ekranu **Ustaw blokadę ekranu** otwiera ustawienia Androida, by ją wybrać, a po powrocie blokada się włącza. **Ponowna blokada** wybiera, czy blokuje ją wyjście z aplikacji, czy tylko nowe uruchomienie.
 - **Bezpieczne okno**: chroni aplikację przed zrzutami ekranu, nagraniami ekranu i podglądem w ostatnich aplikacjach. Domyślnie włączone.
 
 ## O aplikacji

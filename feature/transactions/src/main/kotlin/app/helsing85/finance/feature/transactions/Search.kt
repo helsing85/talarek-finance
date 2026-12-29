@@ -48,6 +48,10 @@ import androidx.compose.material.icons.filled.Tune
 import app.helsing85.finance.core.designsystem.formatMoney
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -311,6 +315,18 @@ fun SearchScreen(
 ) {
     val selected = state.selected
     var showFilters by rememberSaveable { mutableStateOf(false) }
+    val queryFocus = remember { FocusRequester() }
+    val keyboard = LocalSoftwareKeyboardController.current
+    // Once, when the screen opens: the field is ready to type in. Saved, so coming back from a transaction or turning
+    // the phone does not open the keyboard again.
+    var focusedOnOpen by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        if (!focusedOnOpen && state.filterTitle == null) {
+            queryFocus.requestFocus()
+            keyboard?.show()
+        }
+        focusedOnOpen = true
+    }
     Scaffold(
         topBar = {
             if (selected != null) {
@@ -378,7 +394,7 @@ fun SearchScreen(
                         }
                     }
                 },
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp).focusRequester(queryFocus),
             )
             if (filtering != null) ActiveFilterChips(filtering) { showFilters = true }
             when {

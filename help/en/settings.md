@@ -41,7 +41,7 @@ See [Schedules](schedules.md).
 
 ![Security](../images/en/settings-2-security.png)
 
-- **Lock the app**: asks for a fingerprint or the phone's screen lock when the app opens. **Lock again after** chooses whether leaving the app locks it, or only a new start.
+- **Lock the app**: the app unlocks the same way as the phone, with a fingerprint if one is set up or with the phone's screen lock. Without a screen lock, **Set screen lock** opens Android's settings to choose one, and the lock turns on when you come back. **Lock again after** chooses whether leaving the app locks it, or only a new start.
 - **Secure window**: keeps the app out of screenshots, screen recordings and the recent apps' picture. On by default.
 
 ## About

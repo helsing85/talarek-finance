@@ -62,9 +62,10 @@
     <string name="settings_about">O aplikacji</string>
     <string name="settings_security">Bezpieczeństwo</string>
     <string name="settings_lock">Blokuj aplikację</string>
-    <string name="settings_lock_hint">Proś o odcisk palca lub blokadę ekranu telefonu przy otwieraniu aplikacji</string>
+    <string name="settings_lock_hint">Odblokuj aplikację tak samo jak telefon</string>
     <string name="settings_lock_prompt">Potwierdź, że to Ty</string>
-    <string name="settings_lock_needs_screen_lock">Najpierw ustaw blokadę ekranu w ustawieniach Androida. Aplikacja korzysta z niej, gdy nie da się użyć odcisku palca.</string>
+    <string name="settings_lock_set_screen_lock">Ustaw blokadę ekranu</string>
+    <string name="settings_lock_needs_screen_lock">Najpierw ustaw blokadę ekranu w ustawieniach Androida. Aplikacja odblokowuje się tak samo jak telefon.</string>
     <string name="settings_autolock">Ponowna blokada</string>
     <string name="settings_autolock_at_once">Po wyjściu z aplikacji</string>
     <string name="settings_autolock_at_start">Tylko przy uruchomieniu aplikacji</string>

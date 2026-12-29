@@ -4,7 +4,7 @@
 
 The magnifier on the accounts list searches every account; the one in an account's list searches only that account.
 
-Type a few letters: the app looks in payees, memos, categories and projects, and lists every whole transaction or split line that matches. The line under the field counts the results and adds up their amounts, in each currency on its own.
+The field is ready to type in as soon as search opens. Type a few letters: the app looks in payees, memos, categories and projects, and lists every whole transaction or split line that matches. The line under the field counts the results and adds up their amounts, in each currency on its own.
 
 ![Search results](../images/en/search-1-results.png)
 

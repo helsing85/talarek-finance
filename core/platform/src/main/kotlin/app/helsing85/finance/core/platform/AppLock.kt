@@ -93,13 +93,17 @@ class AppLock(private val settings: LockSettings) {
         /** The phone has a screen lock, which the lock needs to fall back on. */
         fun canLock(context: Context): Boolean = ContextCompat.getSystemService(context, KeyguardManager::class.java)?.isDeviceSecure == true
 
-        /** Asks for the fingerprint or the screen lock, then calls [onSuccess]; a cancel or an error calls nothing. */
-        fun ask(activity: FragmentActivity, title: String, onSuccess: () -> Unit) {
+        /**
+         * Asks for the fingerprint or the screen lock, then calls [onSuccess]. A cancel or an error calls [onError] with
+         * its `BiometricPrompt.ERROR_` code; a fingerprint that does not match leaves the prompt open and calls nothing.
+         */
+        fun ask(activity: FragmentActivity, title: String, onError: (Int) -> Unit = {}, onSuccess: () -> Unit) {
             val prompt = BiometricPrompt(
                 activity,
                 ContextCompat.getMainExecutor(activity),
                 object : BiometricPrompt.AuthenticationCallback() {
                     override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) = onSuccess()
+                    override fun onAuthenticationError(errorCode: Int, errString: CharSequence) = onError(errorCode)
                 },
             )
             val info = BiometricPrompt.PromptInfo.Builder()
